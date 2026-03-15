@@ -1,0 +1,15 @@
+{
+  "description": "表头第5行",
+  "header_row": 5,
+  "mapping": {
+    "物料编码": "母件编码\nUS_PN.\n（上一级物料编码）",
+    "物料原编码": "物料原编码\nF_PN.\n（过渡期间用）",
+    "物料名称": "物料名称\nName",
+    "规格参数": "规格参数\nDescription",
+    "封装": "封装\nPackage",
+    "制程": "制程\nProcessing",
+    "位号": "位号\nDesignator",
+    "用量": "用量\nQuantity",
+    "母件基数": "母件基数\nBaseQTY"
+  }
+}
