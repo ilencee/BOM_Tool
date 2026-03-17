@@ -24,23 +24,45 @@ class ColumnMapperDialog(tk.Toplevel):
     """列映射对话框"""
     
     STANDARD_COLUMNS = {
-        "物料编码": {"required": True, "aliases": ["PN.", "料号", "物料号", "Part Number", "PN", "Code", "物料编码"]},
-#        "物料原编码": {"required": False, "aliases": ["F_PN.", "原编码", "旧料号", "Original PN", "物料原编码"]},
-        "物料名称": {"required": True, "aliases": ["Name", "品名", "描述", "Description", "物料描述", "物料名称"]},
-        "规格参数": {"required": False, "aliases": ["Description", "Spec", "规格", "型号", "参数", "规格参数"]},
+        "物料名称": {"required": True, "aliases": ["Name", "品名", "描述", "Description", "物料描述", "物料名称","物料属性"]},
+        "规格参数": {"required": True, "aliases": ["Description", "Spec", "规格", "型号", "参数", "规格参数"]},
+        "位号": {"required": True, "aliases": ["Designator", "位号", "Reference", "RefDes", "Designators"]},
+        "用量": {"required": False, "aliases": ["Quantity", "QTY", "数量", "Qty", "使用量", "用量"]},
+        "制造商1": {"required": False, "aliases": ["MFR", "Manufacturer", "原厂", "品牌商", "厂家"]},
+#        "制造商2": {"required": False, "aliases": ["MFR", "Manufacturer", "原厂", "品牌商", "厂家"]},
+
+        "物料编码": {"required": False, "aliases": ["PN.", "料号", "物料号", "Part Number", "PN", "Code", "物料编码"]},   
         "封装": {"required": False, "aliases": ["Package", "封装形式", "Footprint", "封装类型", "封装"]},
         "制程": {"required": False, "aliases": ["Processing", "工艺", "Process", "生产制程", "制程"]},
-        "位号": {"required": False, "aliases": ["Designator", "位号", "Reference", "RefDes", "Designators"]},
-        "用量": {"required": True, "aliases": ["Quantity", "QTY", "数量", "Qty", "使用量", "用量"]},
-        "基数": {"required": False, "aliases": ["BaseQTY", "基数", "Base Qty", "母件数量", "母件基数","底数"]}
+        "基数": {"required": False, "aliases": ["BaseQTY", "基数", "Base Qty", "母件数量", "母件基数","底数"]},
+        "原厂料号": {"required": False, "aliases": ["MFR PN", "MPN", "Manufacturer PN", "原厂编码"]},
+        "贴片层": {"required": False, "aliases": ["Layer", "Mount Layer", "层面", "顶层/底层", "Top/Bottom"]},
     }
-    
+
+
+
+    # 新增：获取必填字段列表
+    def get_required_columns():
+        """获取所有必填字段"""
+        return [name for name, config in STANDARD_COLUMNS.items() if config["required"]]
+
+# 新增：获取必填字段显示文本
+    def get_required_columns_text():
+        """获取必填字段的友好显示文本"""
+        required = get_required_columns()
+        return "、".join(required)
+
+
     def __init__(self, parent, excel_columns: List[str], current_mapping: Optional[Dict] = None, header_row: int = 1):
+        """
+        :param excel_columns: Excel 文件中的列名
+        :param current_mapping: 当前的列映射关系，格式为 {excel_column: mapping_column}
+        :param header_row: 表头所在行数，默认为 1
+        """
         super().__init__(parent)
         self.title(f"列映射设置 (表头在第 {header_row} 行)")
         self.geometry("950x700")
         self.resizable(True, True)
-        
         self.excel_columns = excel_columns
         self.mapping_result = None
         self.current_mapping = current_mapping or {}
@@ -49,7 +71,7 @@ class ColumnMapperDialog(tk.Toplevel):
         self.temp_mapping = {}
         
         self.transient(parent)
-        self.grab_set()
+        self.grab_set()   # 设置模态,锁定窗口
         
         self.create_widgets()
         self.load_current_mapping()
@@ -62,6 +84,7 @@ class ColumnMapperDialog(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.cancel)
         
     def create_widgets(self):
+        """创建控件"""
         # 顶部说明
         header_frame = tk.Frame(self, bg='#e3f2fd', padx=10, pady=10)
         header_frame.pack(fill='x', padx=10, pady=5)
@@ -73,6 +96,9 @@ class ColumnMapperDialog(tk.Toplevel):
             bg='#e3f2fd',
             fg='#1565c0'
         ).pack()
+
+
+        
         
         # 主内容区
         main_frame = tk.Frame(self)

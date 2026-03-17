@@ -6,7 +6,7 @@ import string
 from types import SimpleNamespace
 import material_s
 # 1. 获取当前脚本的绝对路径并构建原始文件路径 和备份文件路径
-def LoadFile(file_path):
+def LoadFile(file_path)-> Path:
     """传入绝对路径"""
 
     file_path = Path(file_path)  # 转换为 Path 对象
@@ -15,29 +15,7 @@ def LoadFile(file_path):
 
     shutil.copy2(file_path, backup_file)
 
-    print(f"已创建保护副本：{backup_file}")
-    return  backup_file
-"""
-current_path = Path(__file__).resolve()
-original_file_path = current_path.parent / "TEST" / "小天鹅3D位移模块BOM-E1.0.xlsx"
-backup_file = original_file_path.parent / f"BOM自动处理_{original_file_path.name}"
-shutil.copy2(original_file_path, backup_file)
-#print(f"已创建保护副本：{backup_file}")
-"""
-backup_file=LoadFile(r"C:\Users\86249\Desktop\Github\BOM_Tool\TEST\BOM自动处理_小天鹅3D位移模块BOM-E1.0.xlsx")
-
-
-
-def load_file(file_path):
-    """
-    Load a file and return its contents as a pandas DataFrame.
-
-    Parameters:
-    file_path (str): The path to the file to be loaded.
-
-    Returns:
-    pd.DataFrame: The contents of the file as a DataFrame.
-    """
+    #print(f"已创建保护副本：{backup_file}")
     try:
         df = pd.read_excel(file_path)
         print(f"File '{file_path}' 加载成功")
@@ -46,8 +24,6 @@ def load_file(file_path):
         print(f"An error occurred while loading the file: {e}")
         return None
 
-
-load_file(backup_file)
 
 def standardize_columns(self):
         """统一不同规格 BOM 的列名"""
@@ -76,7 +52,7 @@ def standardize_columns(self):
 # skiprows=5: 跳过前 5 行（即从第 6 行开始读）
 # usecols="D:T": 只读取 D 列到 T 列的数据
 #df = pd.read_excel(backup_file, skiprows=0, usecols="D:T")
-df = pd.read_excel(backup_file,header=None)
+#df = pd.read_excel(backup_file,header=None)
 # 处理“直到空白行”：
 # Pandas 读取时会读到文件末尾。如果想遇到全空行就停止，可以使用 dropna
 # how='all' 表示只有整行都是空的才删除
@@ -125,7 +101,7 @@ class Material_properties :
 # 2. 定义字母转数字的字典 (A->0, B->1 ...)
 col_map = {c: i for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")}
 
-def get_excel_value(row_num, col_letter):
+def get_excel_value(df,row_num, col_letter):
     """
     row_num: Excel 里的行号 (如 5)
     col_letter: Excel 里的列标 (如 'D')
@@ -136,14 +112,14 @@ def get_excel_value(row_num, col_letter):
 
 # --- 验证你的需求 ---
 # 读取第 5 行，D 列
-value = get_excel_value(9,'G')
-print(f"对应 Pandas 内部索引为：iloc[{5-1}, {col_map['D']}]")
-print(f"单元格内容为: {value}")
+#value = get_excel_value(9,'G')
+#print(f"对应 Pandas 内部索引为：iloc[{5-1}, {col_map['D']}]")
+#print(f"单元格内容为: {value}")
 
 
 
-for i, letter in enumerate(string.ascii_uppercase):
-    globals()[letter] = i
+#for i, letter in enumerate(string.ascii_uppercase):
+#    globals()[letter] = i
 
 
 
@@ -216,8 +192,134 @@ class BOMSpecManager_First:
         }
 
 # --- 模拟执行 ---
-analyzer = BOMSpecManager_First(df)
+#analyzer = BOMSpecManager_First(df)
 #result = analyzer.process_row(7)
-analyzer.format_capacitor(9, get_excel_value(9, 'G'))
-a=material_s.CapacitorSpecManager(1)
-print(a.volt)
+#analyzer.format_capacitor(9, get_excel_value(9, 'G'))
+#a=material_s.CapacitorSpecManager(1)
+#print(a.volt)
+
+
+
+import pandas as pd
+
+
+
+class Read_FILE:
+    def __init__(self, file_path):
+        self.file_path = file_path
+        self._df = None          # 使用私有属性，避免外部直接修改
+        self._loaded = False     # 标记是否已加载
+        
+        # 列字母转索引的映射（不变，放这里没问题）
+        self.col_map = {c: i for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")}
+    
+    @property
+    def df(self):
+        """惰性加载：第一次访问时才读取文件，之后直接用缓存"""
+        if not self._loaded:
+            self._load_file()
+        return self._df
+    
+    def _load_file(self):
+        """实际加载文件的方法（只执行一次）"""
+        try:
+            self._df = pd.read_excel(self.file_path, header=None)
+            self._loaded = True
+            print(f"✅ 文件已加载: {self.file_path}")
+        except Exception as e:
+            raise FileNotFoundError(f"无法读取文件 {self.file_path}: {e}")
+        
+    def close(self):
+        """手动释放内存"""
+        self._df = None      # 删除数据
+        self._loaded = False # 标记为未加载
+        gc.collect()         # 强制回收
+        print("✅ 内存已释放")
+    
+    def reload(self):
+        """强制重新加载文件（文件更新后调用）"""
+        self._loaded = False
+        self._df = None
+        print("🔄 已标记为需重新加载")
+    
+    def read_value(self, row_num, column_letter):
+        """
+        读取指定单元格的值
+        用法: instance.read_value(7, 'F')
+        """
+        try:
+            col_index = self.col_map[column_letter.upper()]
+            # 通过 property 自动处理加载逻辑
+            return self.df.iloc[row_num - 1, col_index]
+        except KeyError:
+            return f"列号错误: {column_letter}（只支持 A-Z）"
+        except IndexError:
+            return f"行列越界: 行{row_num}, 列{column_letter}"
+        except Exception as e:
+            return f"读取错误: {e}"
+    
+    def read_range(self, start_row, start_col, end_row, end_col):
+        """
+        批量读取区域（更高效，减少多次 iloc 调用）
+        """
+        try:
+            sc = self.col_map[start_col.upper()]
+            ec = self.col_map[end_col.upper()] + 1  # +1 因为切片是左闭右开
+            return self.df.iloc[start_row-1:end_row, sc:ec]
+        except Exception as e:
+            return f"区域读取错误: {e}"
+        
+
+    def write_dicts(self, start_row, dict_list, auto_save=True):
+        """
+        从指定行开始，批量写入字典列表
+        
+        参数:
+            start_row: 起始行号（1-based）
+            dict_list: 字典列表，key 为标准字段名
+                      例如: [{'Customer_PN': 'PN001', 'Quantity': 100}, ...]
+            auto_save: 是否立即保存
+        
+        返回:
+            实际写入的行数
+        """
+        if not dict_list:
+            return 0
+        
+        wb = load_workbook(self.file_path)
+        ws = wb.active
+        
+        current_row = start_row
+        
+        for data_dict in dict_list:
+            for field_name, value in data_dict.items():
+                # 字段名转列字母
+                col_letter = self.field_col_map.get(field_name)
+                if col_letter:
+                    col_idx = self.col_map[col_letter] + 1  # openpyxl 是 1-based
+                    ws.cell(row=current_row, column=col_idx, value=value)
+            current_row += 1
+        
+        # 更新内存数据
+        self._df = pd.read_excel(self.file_path, header=None)
+        
+        if auto_save:
+            wb.save(self.file_path)
+            print(f"✅ 已保存: 第 {start_row} 行起，写入 {len(dict_list)} 行")
+        
+        wb.close()
+        return len(dict_list)
+    
+    # ========== 快捷：写入单行 ==========
+    def write_dict(self, row_num, data_dict, auto_save=True):
+        """在指定行写入单个字典"""
+        return self.write_dicts(row_num, [data_dict], auto_save)
+    
+    # ========== 限制行数版本 ==========
+    def write_dicts_limit(self, start_row, dict_list, max_rows, auto_save=True):
+        """从指定行开始，最多写入 max_rows 行"""
+        limited_list = dict_list[:max_rows] if max_rows else dict_list
+        return self.write_dicts(start_row, limited_list, auto_save)
+
+
+
