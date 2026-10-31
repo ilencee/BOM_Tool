@@ -1,0 +1,6 @@
+d:\86249\Desktop\�˵�ת��\����\apply_all.py:18: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  NOW = _dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.000Z')
+CAT_ID 34; SUB_VALID 95; ACC_ID 13; 记录 2496
+分类采纳 70; 子分类采纳 190; 待改写记录 361
+写回 361 条
+改动日志 已写。

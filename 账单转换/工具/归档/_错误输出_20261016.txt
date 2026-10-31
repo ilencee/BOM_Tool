@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "d:\86249\Desktop\账单转换\工具\analyze_budget.py", line 345, in <module>
+    main()
+    ~~~~^^
+  File "d:\86249\Desktop\账单转换\工具\analyze_budget.py", line 329, in main
+    dump('修正建议.csv',
+    ~~~~^^^^^^^^^^^^^^^^
+         ['source_uid', '日期', '收支', '金额', '现分类', '现子分类', '备注', '建议分类', '建议子分类', '置信度', '依据'], fixes)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\86249\Desktop\账单转换\工具\analyze_budget.py", line 325, in dump
+    with open(os.path.join(outdir, fn), 'w', newline='', encoding='utf-8-sig') as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '_tmp\\修正建议.csv'

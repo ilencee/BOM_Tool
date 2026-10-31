@@ -1,0 +1,12 @@
+d:\86249\Desktop\�˵�ת��\����\apply_all.py:18: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  NOW = _dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.000Z')
+CAT_ID 34; SUB_VALID 95; ACC_ID 13; 记录 2496
+分类采纳 70; 子分类采纳 190; 待改写记录 361
+   10211335540393 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '零食')]
+   98855193641012 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '饮料')]
+   98853932603382 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '水果')]
+   98853932603382 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '饮料')]
+   98853932607995 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '饮料')]
+   10211335554402 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '饮料')]
+   97153227103718 [(1, '工作办公'), (17, '922909962693246976___defaultOwner__'), (18, '工作办公'), (2, '快递寄件')]
+   10211335560568 [(1, '餐饮美食'), (17, '634178915161604096___defaultOwner__'), (18, '餐饮美食'), (2, '饮料')]

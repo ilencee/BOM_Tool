@@ -1,0 +1,23 @@
+d:\86249\Desktop\�˵�ת��\����\apply_fix_account.py:15: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  NOW = _dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.000Z')
+account 映射 13; 记录数 2496; 待修复 105
+   875124257401602048___defaultOwner__ [('account_id', '927668583914274816___defaultOwner__'), ('account_name', '蚂蚁花呗')]
+   875124257837809664___defaultOwner__ [('account_id', '927668583914274816___defaultOwner__'), ('account_name', '蚂蚁花呗')]
+   875124257846198272___defaultOwner__ [('account_id', '927667971113877504___defaultOwner__'), ('account_name', '招商银行')]
+   875124258194325504___defaultOwner__ [('account_id', '927667971113877504___defaultOwner__'), ('account_name', '招商银行')]
+   recon002___defaultOwner__ [('account_name', '招商银行')]
+   recon005___defaultOwner__ [('account_name', '建设银行')]
+   recon006___defaultOwner__ [('account_name', '建设银行')]
+   recon007___defaultOwner__ [('account_name', '建设银行')]
+   recon008___defaultOwner__ [('account_name', '蚂蚁花呗')]
+   recon009___defaultOwner__ [('account_name', '建设银行')]
+   recon010___defaultOwner__ [('account_name', '招商银行')]
+   recon012___defaultOwner__ [('account_name', '蚂蚁花呗')]
+   recon013___defaultOwner__ [('account_name', '建设银行')]
+   recon014___defaultOwner__ [('account_name', '蚂蚁花呗')]
+   recon015___defaultOwner__ [('account_name', '建设银行')]
+   recon016___defaultOwner__ [('account_name', '建设银行')]
+   recon018___defaultOwner__ [('account_name', '建设银行')]
+   recon019___defaultOwner__ [('account_name', '建设银行')]
+   recon020___defaultOwner__ [('account_name', '建设银行')]
+   recon021___defaultOwner__ [('account_name', '建设银行')]

@@ -1,0 +1,21 @@
+d:\86249\Desktop\账单转换\工具\apply_douyin.py:48: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  NOW = datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.000Z')
+  [  0.07s] 读账本 2491 行
+① 账户已存在: 抖音月付 (10817922134679580___defaultOwner__)
+① 账户已存在: 抖音零钱 (10817922134679581___defaultOwner__)
+① 现有账户 8 个; 新增抖音账户: {}
+① 待写账户行 0
+② 账户校正 7 笔(迁移: {('招商银行', '建设银行'): 6, ('支付宝', '建设银行'): 1})
+③ 补录 5 笔 (含 0 元购 0 笔); 跳过 0 笔: []
+   账户分布: {'建设银行': 2, '招商银行': 3}
+  [  0.39s] 改DOM
+_Manifest.records_count -> 2493
+_Manifest.accounts_count -> 8 (+0)
+  [  0.40s] 备份
+  [  0.74s] 写回xlsx
+zip testzip is None: True
+实体行数 2495 (原 2493 + 补录 2), dimension A1:BA2495
+账户行数 9 (原 8 + 新增 0)
+改动日志 2 条 -> 清单\改动日志_抖音核对.csv
+汇总: 新增账户 0 / 账户校正 7 / 补录 2 (防重复跳过 3, 退款查无原路跳过 0)
+  [  1.06s] TOTAL

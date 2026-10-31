@@ -1,0 +1,43 @@
+sheet7 dimension: A1:AB7
+sheet7 data rows: 7
+header row (r=1) cells:
+   A1 <is><t>source_uid</t></is>
+   B1 <is><t>name</t></is>
+   C1 <is><t>bank_name</t></is>
+   D1 <is><t>currency</t></is>
+   E1 <is><t>account_type</t></is>
+   F1 <is><t>bank_type</t></is>
+   G1 <is><t>card_id</t></is>
+   H1 <is><t>credit_limit</t></is>
+   I1 <is><t>liability</t></is>
+   J1 <is><t>start_date_utc</t></is>
+   K1 <is><t>reset_date_utc</t></is>
+   L1 <is><t>zero_mode</t></is>
+   M1 <is><t>in_assets</t></is>
+   N1 <is><t>hidden_assets</t></is>
+   O1 <is><t>statement_day</t></is>
+   P1 <is><t>repayment_date_utc</t></is>
+   Q1 <is><t>has_reminder</t></is>
+   R1 <is><t>bill_day</t></is>
+   S1 <is><t>include_bill_day</t></is>
+   T1 <is><t>has_migrated_data</t></is>
+   U1 <is><t>changelog_start_date_utc</t></is>
+   V1 <is><t>status</t></is>
+   W1 <is><t>is_default</t></is>
+   X1 <is><t>sort_order</t></is>
+   Y1 <is><t>created_at_utc</t></is>
+   Z1 <is><t>modified_at_utc</t></is>
+   AA1 <is><t>icon_name</t></is>
+   AB1 <is><t>color_hex</t></is>
+
+one data row (r=2) first 8 cells:
+   A2 <is><t>1055220970240868373___defaultOwner__</t></is>
+   B2 <is><t>&#24314;&#35774;&#38134;&#34892;</t></is>
+   C2 <is><t>&#24314;&#35774;&#38134;&#34892;</t></is>
+   D2 <is><t>CNY</t></is>
+   E2 <v>0</v>
+   F2 <v>2</v>
+   G2 <is><t>9710</t></is>
+   H2 <v>40000</v>
+
+_Manifest col A (keys) sample: ['key', 'value']

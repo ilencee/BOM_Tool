@@ -1,0 +1,48 @@
+Categories: name | type?
+  餐饮美食 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  出行交通 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  日常购物 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  娱乐休闲 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  医疗教育 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  汽车 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  美容 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  住房物业 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  信用借还 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  交通出行 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  家电 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  固定支出 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  微信红包（单发） | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  投资理财 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  生活服务 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  外快 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  二维码收款 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  微信红包 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  转账红包 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  红包 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  充值缴费 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  文化休闲 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  商户消费 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  日用品 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  居家 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  人情往来 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  工作办公 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  其他杂项 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+  奖金 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  红包 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  工资 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  兼职 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  报销 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  投资 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=True
+  未分类 | col1=634178915107078144___defaultOwner__ col2=日常账本 col4=False
+
+Subcategories 含 红包:
+  红包 / 微信 (uid=634178915425845248___defaultOwner__)
+  红包 / 支付宝 (uid=634178915425845249___defaultOwner__)
+  红包 / 生日 (uid=634178915425845250___defaultOwner__)
+  红包 / 结婚 (uid=634178915425845251___defaultOwner__)
+  红包 / 宝宝 (uid=634178915425845252___defaultOwner__)
+  红包 / 纪念日 (uid=634178915425845253___defaultOwner__)
+  红包 / 人情 (uid=634178915425845254___defaultOwner__)
+
+现有 红包 子分类分布: Counter({('红包', ''): 15, ('红包', '支付宝'): 11})
+是否存在 红包/空: False

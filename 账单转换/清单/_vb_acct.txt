@@ -1,0 +1,8 @@
+文件: d:\86249\Desktop\账单转换\数据\_t_acct.xlsx
+zip testzip is None : True
+workbook.xml 声明 sheet 16 个 / 实体 sheet 文件 16 个 : OK
+Traceback (most recent call last):
+  File "d:\86249\Desktop\账单转换\工具\verify_book.py", line 32, in <module>
+    ix = {k: h.index(v) for k, v in
+             ~~~~~~~^^^
+ValueError: 'account_name' is not in list

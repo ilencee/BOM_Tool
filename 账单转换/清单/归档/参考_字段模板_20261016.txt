@@ -1,0 +1,110 @@
+=== Accounts 表 ===
+  ('source_uid', 'name', 'bank_name', 'currency', 'account_type', 'bank_type')
+  ('1055220970240868373___defaultOwner__', '建设银行', '建设银行', 'CNY', 0, 2)
+  ('927668583914274816___defaultOwner__', '蚂蚁花呗', '蚂蚁花呗', 'CNY', 0, 2)
+  ('927667971113877504___defaultOwner__', '招商银行', '招商银行', 'CNY', 0, 2)
+  ('702584528652206080___defaultOwner__', '现金', '现金', 'CNY', 1, 2)
+  ('604682006843883520___defaultOwner__', '微信钱包', '微信钱包', 'CNY', 1, 2)
+  ('585902493062397952___defaultOwner__', '支付宝', '支付宝', 'CNY', 1, 2)
+
+=== 一条支出记录全字段 ===
+  账本                       = '日常账本'
+  分类                       = '餐饮美食'
+  子分类                      = '三餐'
+  货币                       = 'CNY'
+  金额                       = '12.1'
+  账户                       = '招商银行'
+  记录人                      = '明天'
+  日期                       = '2026-09-14'
+  时间                       = '19:40'
+  标签                       = None
+  备注                       = '伟新拉面(顺和家园)购买牛肉蛋炒饭、招牌牛肉拉面等'
+  收支                       = '支出'
+  source_uid               = '1105956206180040706___defaultOwner__'
+  record_type              = 'expense'
+  transfer_type            = 0
+  ledger_id                = '634178915107078144___defaultOwner__'
+  ledger_name              = '日常账本'
+  category_id              = '634178915161604096___defaultOwner__'
+  category_name            = '餐饮美食'
+  subcategory_id           = '1002285196843679744___defaultOwner__'
+  subcategory_name         = '三餐'
+  legacy_label             = None
+  account_id               = '927667971113877504___defaultOwner__'
+  account_name             = '招商银行'
+  recorder_id              = '_e7df5b9b10d5188dad42484925840596'
+  recorder_name            = '明天'
+  creator_user_id          = '_e7df5b9b10d5188dad42484925840596'
+  last_modified_user_id    = '_e7df5b9b10d5188dad42484925840596'
+  occurred_at_utc          = '2026-09-14T11:40:00.000Z'
+  timezone                 = 'Asia/Shanghai'
+  original_currency        = 'CNY'
+  original_amount          = 12.1
+  system_currency          = 'CNY'
+  system_amount            = 12.1
+  account_currency         = None
+  account_amount           = 0
+  ledger_currency          = None
+  ledger_amount            = 0
+  note                     = '伟新拉面(顺和家园)购买牛肉蛋炒饭、招牌牛肉拉面等'
+  is_income                = False
+  is_repayment             = False
+  parent_record_id         = None
+  booking_id               = None
+  ignore                   = False
+  ignore_from_expend       = False
+  has_been_debited         = True
+  status                   = 0
+  source_has_image         = 0
+  created_by_method        = None
+  created_at_utc           = '2026-09-14T11:40:40.226Z'
+  modified_at_utc          = '2026-09-14T11:40:40.226Z'
+  dependency_only          = False
+  remark_image_1           = None
+
+=== 一条收入记录全字段 ===
+  账本                       = '日常账本'
+  分类                       = '餐饮美食'
+  子分类                      = '三餐'
+  货币                       = 'CNY'
+  金额                       = '8'
+  账户                       = '招商银行'
+  记录人                      = '明天'
+  日期                       = '2026-07-29'
+  时间                       = '18:35'
+  备注                       = '收钱码收款-给杂粮煎饼和手抓饼'
+  收支                       = '收入'
+  source_uid               = '1089320930544451586___defaultOwner__'
+  record_type              = 'income'
+  transfer_type            = 0
+  ledger_id                = '634178915107078144___defaultOwner__'
+  ledger_name              = '日常账本'
+  category_id              = '634178915161604096___defaultOwner__'
+  category_name            = '餐饮美食'
+  subcategory_id           = '1002285196843679744___defaultOwner__'
+  subcategory_name         = '三餐'
+  account_id               = '927667971113877504___defaultOwner__'
+  account_name             = '招商银行'
+  recorder_id              = '_e7df5b9b10d5188dad42484925840596'
+  recorder_name            = '明天'
+  creator_user_id          = '_e7df5b9b10d5188dad42484925840596'
+  last_modified_user_id    = '_e7df5b9b10d5188dad42484925840596'
+  occurred_at_utc          = '2026-07-29T10:35:00.000Z'
+  timezone                 = 'Asia/Shanghai'
+  original_currency        = 'CNY'
+  original_amount          = 8
+  system_currency          = 'CNY'
+  system_amount            = 8
+  account_amount           = 0
+  ledger_amount            = 0
+  note                     = '收钱码收款-给杂粮煎饼和手抓饼'
+  is_income                = True
+  is_repayment             = False
+  ignore                   = False
+  ignore_from_expend       = False
+  has_been_debited         = True
+  status                   = 0
+  source_has_image         = 0
+  created_at_utc           = '2026-07-30T13:58:01.446Z'
+  modified_at_utc          = '2026-07-30T13:58:01.446Z'
+  dependency_only          = False
